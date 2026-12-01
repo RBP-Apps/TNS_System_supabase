@@ -18,11 +18,9 @@ interface VoucherToolbarProps {
   setRecordType: (type: "Debit" | "Credit" | "Transfer") => void
   generateSummaryPDF: () => void
   generatePDFDownload2?: () => void
-  generatePDFDownload3?: () => void
   handleExportToExcel: () => void
   isExporting: boolean
   isExportingPDF2?: boolean
-  isExportingPDF3?: boolean
 }
 
 export const VoucherToolbar: React.FC<VoucherToolbarProps> = ({
@@ -30,11 +28,9 @@ export const VoucherToolbar: React.FC<VoucherToolbarProps> = ({
   setRecordType,
   generateSummaryPDF,
   generatePDFDownload2,
-  generatePDFDownload3,
   handleExportToExcel,
   isExporting,
   isExportingPDF2 = false,
-  isExportingPDF3 = false,
 }) => {
 
   const [showPDFModal, setShowPDFModal] = useState(false)
@@ -235,45 +231,6 @@ export const VoucherToolbar: React.FC<VoucherToolbarProps> = ({
 
                 {isExportingPDF2 ? (
                   <Loader2 className="h-5 w-5 animate-spin text-orange-500" />
-                ) : (
-                  <Download className="h-5 w-5 text-slate-400 group-hover:text-red-600" />
-                )}
-              </button>
-
-              {/* PDF 3 */}
-              <button
-                onClick={() => {
-                  if (generatePDFDownload3) {
-                    setShowPDFModal(false)
-                    generatePDFDownload3()
-                  }
-                }}
-                disabled={!generatePDFDownload3 || isExportingPDF3}
-                className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/50 transition-all duration-200 group text-left disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <div className="flex items-center gap-3">
-
-                  <div className="h-11 w-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center group-hover:bg-rose-200 transition-colors">
-                    {isExportingPDF3 ? (
-                      <Loader2 className="h-5 w-5 animate-spin" />
-                    ) : (
-                      <FileText className="h-5 w-5" />
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold text-slate-800 text-sm">
-                      PDF Download 3
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {isExportingPDF3 ? "Generating PDF..." : "Download PDF format Spriha"}
-                    </p>
-                  </div>
-
-                </div>
-
-                {isExportingPDF3 ? (
-                  <Loader2 className="h-5 w-5 animate-spin text-rose-500" />
                 ) : (
                   <Download className="h-5 w-5 text-slate-400 group-hover:text-red-600" />
                 )}
